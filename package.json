@@ -23,9 +23,9 @@
     "format:check": "prettier --check ."
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "^1.72.0",
+    "@cloudflare/vite-plugin": "^1.72.1",
     "@cloudflare/vitest-plugin": "^1.10.3",
-    "@cloudflare/workers-types": "^5.20261202.1",
+    "@cloudflare/workers-types": "^5.20261203.1",
     "@rolldown/plugin-babel": "^0.3.2",
     "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.3.3",
@@ -33,7 +33,7 @@
     "@vitejs/plugin-react": "^6.3.1",
     "babel-plugin-react-compiler": "^1.0.0",
     "eslint-plugin-better-tailwindcss": "^4.11.0",
-    "knip": "^6.51.0",
+    "knip": "^6.51.1",
     "oxlint": "^1.96.0",
     "oxlint-tsgolint": "^7.0.2009",
     "prettier": "^3.10.2",
@@ -49,6 +49,6 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "swr": "^2.5.1",
-    "valibot": "^1.5.0"
+    "valibot": "^1.6.0"
   }
 }
