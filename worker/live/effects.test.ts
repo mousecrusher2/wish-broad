@@ -60,7 +60,7 @@ describe("live effects", () => {
   });
 
   it("deletes an ended broadcast's notification once the alarm ends it", async () => {
-    const liveState = getLiveState(env);
+    const liveState = getLiveState();
     const broadcastId = await liveState.insertLive("user-1", "session-1", []);
     assert.isNotNull(broadcastId, "Expected a new broadcast");
     await liveState.setLiveNotificationMessageId("user-1", broadcastId, "9");

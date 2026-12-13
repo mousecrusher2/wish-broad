@@ -122,7 +122,7 @@ describe("play routes", () => {
     await seedLive({ sessionId: "live-session", userId: "streamer-1" });
     sfuMocks.isSessionActive.mockImplementation(async () => {
       // SFUへの確認中に OBS が新しいセッションで配信を再開した。
-      await getLiveState(env).resumeLive(
+      await getLiveState().resumeLive(
         "streamer-1",
         "live-session",
         "resumed-session",
@@ -289,7 +289,7 @@ describe("play routes", () => {
     });
     sfuMocks.isSessionActive.mockImplementation(async () => {
       // SFUへの確認中に OBS が DELETE を送信した。
-      await getLiveState(env).startLiveReconnectGrace(
+      await getLiveState().startLiveReconnectGrace(
         "streamer-1",
         "live-session",
         60_000,

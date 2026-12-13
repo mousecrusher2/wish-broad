@@ -40,7 +40,7 @@ export async function sendStartNotification(
   }
 
   try {
-    await getLiveState(env).setLiveNotificationMessageId(
+    await getLiveState().setLiveNotificationMessageId(
       userId,
       broadcastId,
       messageId.toString(),

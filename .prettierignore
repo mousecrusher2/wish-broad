@@ -1,4 +1,4 @@
-worker-configuration.d.ts
+.cloudflare
 *.md
 pnpm-lock.yaml
 package-lock.json

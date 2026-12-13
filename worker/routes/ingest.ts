@@ -15,7 +15,7 @@ ingestRoutes.use(
     pepper: (c) => c.env.LIVE_TOKEN_PEPPER,
     token: (c) => {
       const { userId } = c.req.param();
-      return getLiveState(c.env).getLiveTokenHash(userId);
+      return getLiveState().getLiveTokenHash(userId);
     },
   }),
 );
@@ -25,7 +25,7 @@ ingestRoutes.use(
     pepper: (c) => c.env.LIVE_TOKEN_PEPPER,
     token: (c) => {
       const { userId } = c.req.param();
-      return getLiveState(c.env).getLiveTokenHash(userId);
+      return getLiveState().getLiveTokenHash(userId);
     },
   }),
 );

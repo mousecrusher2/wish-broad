@@ -54,7 +54,7 @@ export async function startPlayback(
   viewerUserId: string,
   sdpOffer: string,
 ): Promise<StartPlaybackResult> {
-  const liveState = getLiveState(env);
+  const liveState = getLiveState();
   const live = await liveState.getLive(userId);
   if (live === null) {
     return { kind: "not_found" };

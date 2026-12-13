@@ -107,7 +107,7 @@ describe("ingest routes", () => {
     });
 
     // user-1 は配信トークン "live-token" を発行済み。
-    await getLiveState(env).setLiveToken(
+    await getLiveState().setLiveToken(
       "user-1",
       await hashTokenWithPepper(env.LIVE_TOKEN_PEPPER, "live-token"),
     );
@@ -325,7 +325,7 @@ describe("ingest routes", () => {
     notificationsMocks.sendLiveStartedNotification.mockImplementation(
       async () => {
         // 通知の送信中に、SFU 上で失われたセッションとして配信が終了した。
-        await getLiveState(env).endLive("user-1", "new-session");
+        await getLiveState().endLive("user-1", "new-session");
         return { messageId: 1n };
       },
     );
@@ -700,7 +700,7 @@ describe("ingest routes", () => {
       sfuMocks.isSessionActive.mockResolvedValue(false);
       // SFUとのネゴシエーション中に、競合する別のインジェストが先に行を再開または作成した。
       sfuMocks.createIngestSession.mockImplementation(async () => {
-        const liveState = getLiveState(env);
+        const liveState = getLiveState();
         if (
           !(await liveState.resumeLive(
             "user-1",

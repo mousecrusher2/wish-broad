@@ -43,7 +43,7 @@ describe("api routes", () => {
     ]);
 
     // user-1 は配信トークン "live-token" を発行済み。
-    await getLiveState(env).setLiveToken(
+    await getLiveState().setLiveToken(
       "user-1",
       await hashTokenWithPepper(env.LIVE_TOKEN_PEPPER, "live-token"),
     );
@@ -69,7 +69,7 @@ describe("api routes", () => {
 
     expect(body.success).toBe(true);
     expect(body.token).toMatch(/^[0-9a-f]{64}$/u);
-    await expect(getLiveState(env).getLiveTokenHash("user-2")).resolves.toBe(
+    await expect(getLiveState().getLiveTokenHash("user-2")).resolves.toBe(
       await hashTokenWithPepper(env.LIVE_TOKEN_PEPPER, body.token),
     );
   });
@@ -99,7 +99,7 @@ describe("api routes", () => {
         userId: "user-2",
       }),
     );
-    await expect(getLiveState(env).hasLiveToken("user-2")).resolves.toBe(false);
+    await expect(getLiveState().hasLiveToken("user-2")).resolves.toBe(false);
   });
 
   it("returns live-token status and maps database failures to 500", async () => {
@@ -126,7 +126,7 @@ describe("api routes", () => {
   });
 
   it("lists stored live streams for an authenticated app user", async () => {
-    await getLiveState(env).setUser({
+    await getLiveState().setUser({
       displayName: "Streamer",
       userId: "streamer-1",
     });

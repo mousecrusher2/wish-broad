@@ -8,12 +8,12 @@ export default defineConfig({
       {
         extends: true,
         plugins: [
-          // Worker のテストは本番と同じ workerd 上で実行し、wrangler.jsonc の
+          // Worker のテストは本番と同じ workerd 上で実行し、cloudflare.config.ts の
           // LiveState Durable Object（SQLite ストレージとアラームを含む）をそのまま使う。
           cloudflareTest({
-            wrangler: { configPath: "./wrangler.jsonc" },
+            config: true,
             miniflare: {
-              // wrangler.jsonc が要求するシークレットのテスト用の値。ローカルの
+              // cloudflare.config.ts が要求するシークレットのテスト用の値。ローカルの
               // .dev.vars より優先されるため、テストは開発用の設定に左右されない。
               bindings: {
                 AUTHORIZED_GUILD_ID: "guild-1",

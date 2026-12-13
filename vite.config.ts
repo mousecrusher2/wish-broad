@@ -8,7 +8,8 @@ const ReactCompilerConfig = {/* ... */};
 
 export default defineConfig({
   environments: {
-    whip_worker: {
+    // Cloudflare Vite プラグインは Worker を ssr 環境でビルドする。
+    ssr: {
       build: {
         minify: true,
       },
@@ -18,6 +19,7 @@ export default defineConfig({
     tailwindcss(),
     react(),
     babel({ presets: [reactCompilerPreset(ReactCompilerConfig)] }),
-    cloudflare(),
+    // ランタイムの型は @cloudflare/workers-types から読み込むため、生成する型には含めない。
+    cloudflare({ types: { includeRuntime: false } }),
   ],
 });

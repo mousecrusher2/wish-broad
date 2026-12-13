@@ -1,12 +1,12 @@
 import { runInDurableObject } from "cloudflare:test";
-import { env } from "cloudflare:workers";
+import { exports } from "cloudflare:workers";
 import { describe, expect, it } from "vitest";
 import { migrateSchema } from "./migrations";
 
 describe("schema migrations", () => {
   it("creates the schema once and keeps stored rows when it runs again", async () => {
     // LiveState は起動時にスキーマを適用するため、新しいオブジェクトにはすでにテーブルがある。
-    const stub = env.LIVE_STATE.get(env.LIVE_STATE.newUniqueId());
+    const stub = exports.LiveState.get(exports.LiveState.newUniqueId());
     await runInDurableObject(stub, (_instance, state) => {
       const { sql } = state.storage;
       sql.exec(

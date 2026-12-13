@@ -98,10 +98,7 @@ async function resolveIngestTarget(
     case "lost":
       // ずっと前に失われたセッションかもしれないため、新しい配信として開始して通知する。
       // その間に行が更新されていた場合は、後続の insertLive がこのインジェストを拒否する。
-      await getLiveState(env).endLive(
-        existingLive.userId,
-        existingLive.sessionId,
-      );
+      await getLiveState().endLive(existingLive.userId, existingLive.sessionId);
       return { kind: "new" };
   }
 }
@@ -145,7 +142,7 @@ async function startIngestWithinDeadline(
   sdpOffer: string,
   notifySiteUrl: string | null,
 ): Promise<StartIngestResult> {
-  const liveState = getLiveState(env);
+  const liveState = getLiveState();
   const target = await resolveIngestTarget(
     env,
     ctx,
@@ -250,7 +247,7 @@ export async function endIngest(
   userId: string,
   sessionId: string,
 ): Promise<EndIngestResult> {
-  const liveState = getLiveState(env);
+  const liveState = getLiveState();
   const existingLive = await liveState.getLive(userId);
   if (!existingLive) {
     return "no_live";

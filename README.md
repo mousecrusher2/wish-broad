@@ -49,7 +49,7 @@ TURN_KEY_API_TOKEN
 TURN_KEY_ID
 ```
 
-シークレット以外のランタイム変数は `wrangler.jsonc` で設定します。`wrangler.jsonc` と `.dev.vars` のバインディング名は一致させてください。バインディングを変更した後は、`pnpm cf-typegen` を実行して `worker-configuration.d.ts` を再生成する必要があります。
+シークレット以外のランタイム変数を含む Worker の設定は `cloudflare.config.ts` に記述します。`.dev.vars` のシークレット名は、`cloudflare.config.ts` で `bindings.secret()` として宣言した名前と一致させてください。
 
 ## 開発
 
@@ -82,10 +82,16 @@ pnpm build
 
 ## デプロイ
 
-Wrangler でビルドおよびデプロイを行います。
+`main` ブランチへの push を契機に、Cloudflare Workers Builds がビルドとデプロイを行います。ビルド設定は Cloudflare ダッシュボードの Worker の Settings > Build で管理しており、次のコマンドを実行します。
+
+- ビルドコマンド: `pnpm install --frozen-lockfile && pnpm check && pnpm test && pnpm build`
+- デプロイコマンド: `pnpm exec cf deploy --prebuilt`
+
+手元から手動でデプロイする場合は、[`cf`](https://developers.cloudflare.com/cf/) CLI にログインしてから実行します。
 
 ```sh
-pnpm deploy
+pnpm exec cf auth login
+pnpm run deploy
 ```
 
 デプロイ前に、あらかじめ Cloudflare 側へ本番用のシークレットを登録しておく必要があります。

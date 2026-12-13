@@ -17,7 +17,7 @@
     "unicorn",
     "vitest"
   ],
-  "ignorePatterns": ["debug", "dist", "worker-configuration.d.ts"],
+  "ignorePatterns": ["debug", "dist", ".cloudflare"],
   "options": {
     "typeAware": true
   },

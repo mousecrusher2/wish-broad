@@ -51,7 +51,7 @@ function recordLiveSessionSeenActive(
   }
 
   ctx.waitUntil(
-    getLiveState(env)
+    getLiveState()
       .markLiveSessionSeenActive(
         live.userId,
         live.sessionId,
@@ -103,7 +103,7 @@ export async function startLostSessionGrace(
   env: Bindings,
   live: LiveRecord,
 ): Promise<void> {
-  const graceExpiresAt = await getLiveState(env).startLiveReconnectGrace(
+  const graceExpiresAt = await getLiveState().startLiveReconnectGrace(
     live.userId,
     live.sessionId,
     LIVE_LOST_SESSION_GRACE_MS,

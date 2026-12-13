@@ -62,7 +62,7 @@ apiRoutes.post("/me/livetoken", async (c) => {
   const tokenHash = await hashTokenWithPepper(c.env.LIVE_TOKEN_PEPPER, token);
 
   try {
-    await getLiveState(c.env).setLiveToken(userId, tokenHash);
+    await getLiveState().setLiveToken(userId, tokenHash);
   } catch (error: unknown) {
     logError(c.env, "live_token.save_failed", {
       ...createErrorLogFields(error),
@@ -83,7 +83,7 @@ apiRoutes.get("/me/livetoken", async (c) => {
   const userId = jwtPayload.userId;
   let hasToken: boolean;
   try {
-    hasToken = await getLiveState(c.env).hasLiveToken(userId);
+    hasToken = await getLiveState().hasLiveToken(userId);
   } catch (error: unknown) {
     logError(c.env, "live_token.status_check_failed", {
       ...createErrorLogFields(error),
@@ -98,6 +98,6 @@ apiRoutes.get("/me/livetoken", async (c) => {
 apiRoutes.get("/lives", async (c) => {
   // 一覧を軽量に保つため SFU には問い合わせない。古い行はインジェストや再生のときに整合をとる
   // （docs/architecture.md「配信行のセマンティクス」）。
-  const lives: LiveSummary[] = await getLiveState(c.env).getAllLives();
+  const lives: LiveSummary[] = await getLiveState().getAllLives();
   return c.json(lives);
 });

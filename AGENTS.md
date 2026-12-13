@@ -22,7 +22,7 @@
 
 ### Worker（`worker/`）
 
-`worker/` には Cloudflare Worker を配置しています。
+`worker/` には Cloudflare Worker を配置しています。Worker の設定（名前、ドメイン、バインディング、Durable Object など）はリポジトリ直下の `cloudflare.config.ts` に記述し、`cf` CLI と Cloudflare Vite プラグインがこれを読み込みます。
 
 - `worker/main.ts`: Worker のエントリーポイント。Hono アプリ、`LiveState` Durable Object クラス、および `LiveState` から呼び出される `LiveEffects` エントリーポイントを再エクスポートするだけの薄いモジュールです。ここに実装ロジックを書かないでください。
 - `worker/app.ts`: 各ルートのマウントと、未処理エラーの応答だけを行う構成層
@@ -82,10 +82,10 @@
 
 ### Worker テストの書き方と注意点
 
-- `worker/` のテストは `cloudflare:workers` の `env` を通じて、SQLite ストレージとアラームを備えた実際の `LiveState` と `LiveEffects` を使用します。
+- `worker/` のテストは `cloudflare:workers` の `exports` を通じて、SQLite ストレージとアラームを備えた実際の `LiveState` と `LiveEffects` を使用します。`LiveState` は `env` のバインディングではないため、`env.LIVE_STATE` のようには参照できません。
 - Durable Object スタブの RPC 呼び出しが返す Promise は関数としても呼び出せるため、`expect(...).rejects` に渡す前に通常の `Promise` で包んでください。
 
 ## セキュリティと設定のヒント
 
-- シークレットは `.dev.vars`（`.gitignore` 対象）に保持し、`wrangler.jsonc` と `.dev.vars` のバインディング名を一致させてください。
-- Worker のバインディングや環境変数の型を変更した後は、`pnpm cf-typegen` を実行して自動生成される Cloudflare 型を更新してください。
+- シークレットは `.dev.vars`（`.gitignore` 対象）に保持し、`cloudflare.config.ts` の `worker.env` で `bindings.secret()` として宣言した名前と一致させてください。
+- Worker の `Env` 型は `.cloudflare/types/index.d.ts` が `cloudflare.config.ts` から推論するため、バインディングを変更しても型の再生成は不要です。このファイルが失われた場合は `pnpm cf-typegen` で再生成してください。

@@ -72,7 +72,7 @@ async function issueDiscordLoginJwt(
   const displayName =
     member.nick ?? member.user.global_name ?? member.user.username;
 
-  await getLiveState(c.env).setUser({
+  await getLiveState().setUser({
     userId: member.user.id,
     displayName,
   });

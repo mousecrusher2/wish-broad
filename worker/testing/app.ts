@@ -138,7 +138,7 @@ export async function seedLive({
   tracks?: StoredTrack[];
   userId?: string;
 } = {}): Promise<string> {
-  const liveState = getLiveState(env);
+  const liveState = getLiveState();
   const broadcastId = await liveState.insertLive(userId, sessionId, tracks);
   assert.isNotNull(broadcastId, "Expected a new broadcast");
   if (notificationMessageId !== undefined) {
@@ -162,7 +162,7 @@ export async function seedLive({
 }
 
 export async function getLive(userId = "user-1") {
-  return getLiveState(env).getLive(userId);
+  return getLiveState().getLive(userId);
 }
 
 /** 配信行に保存されている開始通知のメッセージ ID。 */
@@ -170,7 +170,7 @@ export async function getStoredNotificationMessageId(
   userId = "user-1",
 ): Promise<SqlStorageValue> {
   return runInDurableObject(
-    getLiveState(env),
+    getLiveState(),
     (_instance, state) =>
       state.storage.sql
         .exec(
@@ -184,7 +184,7 @@ export async function getStoredNotificationMessageId(
 export async function getStoredUsers(): Promise<
   Record<string, SqlStorageValue>[]
 > {
-  return runInDurableObject(getLiveState(env), (_instance, state) =>
+  return runInDurableObject(getLiveState(), (_instance, state) =>
     state.storage.sql
       .exec("SELECT user_id, display_name FROM users ORDER BY user_id")
       .toArray(),
@@ -192,7 +192,7 @@ export async function getStoredUsers(): Promise<
 }
 
 export async function getLiveStateAlarm(): Promise<number | null> {
-  return runInDurableObject(getLiveState(env), async (_instance, state) =>
+  return runInDurableObject(getLiveState(), async (_instance, state) =>
     state.storage.getAlarm(),
   );
 }

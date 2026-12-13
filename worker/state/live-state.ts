@@ -1,7 +1,7 @@
 // LiveState Durable Object。オブジェクトは自身のストレージとアラーム以外を await せず、
 // 外部 API は Worker と LiveEffects（../live/effects）が呼び出す。理由は docs/architecture.md の
 // 「ランタイムモデル」を参照。
-import { DurableObject } from "cloudflare:workers";
+import { DurableObject, exports } from "cloudflare:workers";
 import * as v from "valibot";
 import type { LiveSummary, User } from "../../shared/protocol";
 import { createErrorLogFields, logInfo, logWarn } from "../lib/logger";
@@ -219,8 +219,8 @@ function parseEndedLiveRow(row: unknown): EndedLive {
 }
 
 /** すべてのライブ状態を保持する LiveState オブジェクトのスタブを返す。 */
-export function getLiveState(env: Pick<Bindings, "LIVE_STATE">) {
-  return env.LIVE_STATE.getByName(LIVE_STATE_NAME);
+export function getLiveState() {
+  return exports.LiveState.getByName(LIVE_STATE_NAME);
 }
 
 /**

@@ -27,6 +27,9 @@ dist-ssr
 *.sw?
 
 .wrangler
+# cloudflare.config.ts から推論する型だけをコミットし、ビルド出力とローカル状態は除外する。
+.cloudflare/*
+!.cloudflare/types/
 .dev.vars*
 
 .playwright

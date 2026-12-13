@@ -3,7 +3,7 @@ import {
   runDurableObjectAlarm,
   runInDurableObject,
 } from "cloudflare:test";
-import { env } from "cloudflare:workers";
+import { exports } from "cloudflare:workers";
 import {
   afterEach,
   assert,
@@ -26,7 +26,7 @@ type LiveStateStub = DurableObjectStub<LiveState>;
 
 /** テストごとに空のストレージを持つ新しいオブジェクト。 */
 function createLiveState(): LiveStateStub {
-  return env.LIVE_STATE.get(env.LIVE_STATE.newUniqueId());
+  return exports.LiveState.get(exports.LiveState.newUniqueId());
 }
 
 /**
