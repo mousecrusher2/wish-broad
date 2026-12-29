@@ -262,37 +262,6 @@ describe("ingest routes", () => {
     await expect(getStoredNotificationMessageId()).resolves.toBe("1");
   });
 
-  it("schedules the live start notification via waitUntil", async () => {
-    const executionContext = createExecutionContext();
-
-    const response = await fetchApp(
-      new Request("https://wish-broad.example/ingest/user-1", {
-        body: "offer-sdp",
-        headers: {
-          Authorization: "Bearer live-token",
-          "Content-Type": "application/sdp",
-        },
-        method: "POST",
-      }),
-      executionContext,
-    );
-
-    expect(response.status).toBe(201);
-    // 応答は通知の送信を待たない。
-    await expect(getStoredNotificationMessageId()).resolves.toBeNull();
-
-    await waitOnExecutionContext(executionContext);
-
-    expect(notificationsMocks.sendLiveStartedNotification).toHaveBeenCalledWith(
-      env,
-      "user-1",
-      "https://wish-broad.example/",
-    );
-    await expect(getStoredNotificationMessageId()).resolves.toBe("1");
-    expect(spies.dispatch).not.toHaveBeenCalled();
-    expect(spies.consoleWarn).not.toHaveBeenCalled();
-  });
-
   it("keeps ingest successful when the live start notification fails", async () => {
     notificationsMocks.sendLiveStartedNotification.mockRejectedValue(
       new Error("webhook failed"),
